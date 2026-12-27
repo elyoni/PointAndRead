@@ -29,7 +29,7 @@ async function settings() {
 }
 function markPage(k) {
   if (!R.tabId || R.noMarks) return;
-  chrome.tabs.sendMessage(R.tabId, k < 0 ? { ra: 'clear' } : { ra: 'mark', k }).catch(() => {});
+  chrome.tabs.sendMessage(R.tabId, k < 0 ? { ra: 'clear' } : { ra: 'mark', k }, { frameId: R.frameId || 0 }).catch(() => {});
 }
 
 // ---------- speech ----------
@@ -85,12 +85,24 @@ function splitText(text) { // for plain text (a selection the page script could 
   return out;
 }
 
-async function readTab(tab, selectionText, useClick) {
+// The frame to read. Claude artifacts are in a frame from another site, so the script runs in every frame it may touch.
+// A selection wins, else the artifact's frame, else the page itself.
+function pickFrame(results) {
+  const ok = results.filter((r) => r.result && r.result.lines.length);
+  return ok.find((r) => r.result.from === 'selection')
+    || ok.filter((r) => r.result.artifact).sort((a, b) => b.result.lines.join('').length - a.result.lines.join('').length)[0]
+    || results.find((r) => r.frameId === 0);
+}
+
+// frameId: set after "read from click", to read the frame that was clicked.
+async function readTab(tab, selectionText, useClick, frameId) {
   await stop();
   let got;
   try {
-    const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: grabText, args: [!!useClick] });
+    const target = frameId === undefined ? { tabId: tab.id, allFrames: true } : { tabId: tab.id, frameIds: [frameId] };
+    const res = pickFrame(await chrome.scripting.executeScript({ target, func: grabText, args: [!!useClick] }));
     got = res.result;
+    frameId = res.frameId;
     // The selection is in a frame the script did not see: read just the selected text, with no mark on the page.
     if (selectionText && got.from !== 'selection') got = { lines: splitText(selectionText), start: 0, noMarks: true };
   } catch (e) {
@@ -99,7 +111,7 @@ async function readTab(tab, selectionText, useClick) {
       ? { lines: splitText(selectionText), start: 0, noMarks: true }
       : { lines: ['I cannot read this page.'], start: 0, noMarks: true };
   }
-  R = { lines: got.lines, i: got.start || 0, mode: 'idle', tabId: tab.id, noMarks: !!got.noMarks, title: tab.title };
+  R = { lines: got.lines, i: got.start || 0, mode: 'idle', tabId: tab.id, frameId, noMarks: !!got.noMarks, title: tab.title };
   speak(R.i);
 }
 
@@ -109,7 +121,7 @@ async function activeTab() {
 
 async function armOn(tab) {
   if (!tab) return;
-  const target = { tabId: tab.id };
+  const target = { tabId: tab.id, allFrames: true };
   try {
     await chrome.scripting.executeScript({ target, func: grabText, args: [false, true] }); // lines for the preview
     await chrome.scripting.executeScript({ target, func: armClick });
@@ -122,7 +134,7 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId === MENU_ID) readTab(tab, info.selectionText);
+  if (info.menuItemId === MENU_ID) readTab(tab, info.selectionText, false, info.frameId);
 });
 
 const COMMANDS = {
@@ -136,7 +148,11 @@ chrome.commands.onCommand.addListener((cmd, tab) => COMMANDS[cmd] && COMMANDS[cm
 
 chrome.runtime.onMessage.addListener((m, sender) => {
   if (!m) return;
-  if (m.ra === 'clicked' && sender.tab) readTab(sender.tab, null, true); // the click after "read from click"
+  if (m.ra === 'clicked' && sender.tab) { // the click after "read from click"
+    chrome.tabs.sendMessage(sender.tab.id, { ra: 'disarm' }).catch(() => {}); // the other frames
+    readTab(sender.tab, null, true, sender.frameId);
+  }
+  if (m.ra === 'cancel' && sender.tab) chrome.tabs.sendMessage(sender.tab.id, { ra: 'disarm' }).catch(() => {});
   if (m.ra === 'ui') { // a button in the popup
     if (m.cmd === 'restart-if-playing') load().then(() => { if (R.mode === 'playing') speak(R.i); }); // new voice/speed
     else if (COMMANDS[m.cmd]) COMMANDS[m.cmd]();

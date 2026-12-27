@@ -60,7 +60,11 @@ function armClick() {
     st.clickRange = r;
     chrome.runtime.sendMessage({ ra: 'clicked' });
   };
-  const onKey = (e) => { if (e.key === 'Escape') { block(e); disarm(); } };
+  const onKey = (e) => { if (e.key === 'Escape') { block(e); disarm(); chrome.runtime.sendMessage({ ra: 'cancel' }); } };
+  // With frames, each one waits for the click: only the one under the mouse shows the note.
+  const onOut = (e) => { if (!e.relatedTarget) { at = null; pv.replaceChildren(); tip.style.display = 'none'; } };
+  const onOver = () => { tip.style.display = ''; };
+  const onMessage = (m) => { if (m && m.ra === 'disarm') disarm(); };
   const downs = ['pointerdown', 'mousedown', 'pointerup', 'mouseup'];
   function disarm() {
     removeEventListener('click', onClick, true);
@@ -71,6 +75,9 @@ function armClick() {
     tip.remove();
     css.remove();
     pv.remove();
+    removeEventListener('mouseout', onOut, true);
+    removeEventListener('mouseover', onOver, true);
+    chrome.runtime.onMessage.removeListener(onMessage);
     st.disarm = null;
   }
   addEventListener('click', onClick, true);
@@ -78,6 +85,9 @@ function armClick() {
   addEventListener('mousemove', onMove, true);
   addEventListener('scroll', onScroll, { capture: true, passive: true });
   downs.forEach((t) => addEventListener(t, block, true));
+  addEventListener('mouseout', onOut, true);
+  addEventListener('mouseover', onOver, true);
+  chrome.runtime.onMessage.addListener(onMessage);
   st.disarm = disarm;
 }
 
@@ -243,6 +253,6 @@ function grabText(useClick, preview) {
     const k = ranges.findIndex((r) => r.compareBoundaryPoints(Range.START_TO_END, selRange) > 0);
     if (k >= 0) start = k;
   }
-  return { lines, start, from: selRange ? 'selection' : summary ? 'jira' : 'page' };
+  return { lines, start, from: selRange ? 'selection' : summary ? 'jira' : 'page', artifact: location.hostname.endsWith('.claudeusercontent.com') };
 }
 

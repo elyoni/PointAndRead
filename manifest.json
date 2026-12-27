@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PointAndRead",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "description": "Reads the page aloud from a small toolbar popup, line by line, and marks the line on the page.",
   "permissions": [
     "activeTab",
@@ -9,6 +9,9 @@
     "storage",
     "contextMenus",
     "tts"
+  ],
+  "host_permissions": [
+    "https://*.claudeusercontent.com/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -29,34 +32,34 @@
   },
   "commands": {
     "_execute_action": {
-      "description": "Open the PointAndRead popup"
+      "description": "Open the PointAndRead popup",
+      "suggested_key": {
+        "default": "Ctrl+Shift+G"
+      }
     },
     "read-page": {
-      "suggested_key": {
-        "default": "Alt+Shift+R"
-      },
       "description": "Read this page (from the selection, if any)"
     },
     "read-from-click": {
       "suggested_key": {
-        "default": "Alt+Shift+X"
+        "default": "Ctrl+G"
       },
       "description": "Read from the next place you click"
     },
     "pause": {
       "suggested_key": {
-        "default": "Alt+Shift+P"
+        "default": "Ctrl+B"
       },
       "description": "Pause / resume reading"
     },
     "stop": {
-      "suggested_key": {
-        "default": "Alt+Shift+S"
-      },
       "description": "Stop reading"
     },
     "next-line": {
-      "description": "Next line"
+      "description": "Next line",
+      "suggested_key": {
+        "default": "Ctrl+E"
+      }
     },
     "prev-line": {
       "description": "Previous line"

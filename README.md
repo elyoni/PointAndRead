@@ -24,6 +24,7 @@ Find a voice by typing.
 
 ## What it reads
 
+- On a Claude artifact page: the artifact itself (it is in a frame from `claudeusercontent.com`).
 - On a Jira issue: the summary, the description and the comments.
 - Else the main text of the page (`article`, `main`, or the whole body).
 - If you selected text, it starts at the selection and goes on to the end.
@@ -39,11 +40,11 @@ clears. A new voice says a short hello (or, while reading, goes on in the new vo
 
 | Key | Does |
 | --- | --- |
-| Alt+Shift+R | Read this page (from the selection, if any) |
-| Alt+Shift+X | Then click on the page: read from the place you click. While you move the mouse, the line it will start from has a blue dashed box, and the note at the top shows its first words. Esc cancels. The click does not open links. |
-| Alt+Shift+P | Pause / resume |
-| Alt+Shift+S | Stop |
-| (none) | Open the popup, next line, previous line: set a key at `chrome://extensions/shortcuts` |
+| Ctrl+G | Then click on the page: read from the place you click. While you move the mouse, the line it will start from has a blue dashed box, and the note at the top shows its first words. Esc cancels. The click does not open links. |
+| Ctrl+E | Next line |
+| Ctrl+Shift+G | Open the popup |
+| Ctrl+B | Pause / resume |
+| (none) | Previous line, read the page, stop: set a key at `chrome://extensions/shortcuts` |
 
 The browser gives a key only if nothing else has it. See and change the keys at `chrome://extensions/shortcuts`
 (or "change keys" in the popup).
