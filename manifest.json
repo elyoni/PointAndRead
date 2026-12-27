@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PointAndRead",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Reads the page aloud from a small toolbar popup, line by line, and marks the line on the page.",
   "permissions": [
     "activeTab",

@@ -60,11 +60,15 @@ Right-click -> **Read aloud from here** also works.
 
 After you change the code, press **Reload** on the extension card.
 
-## Install from a release
+## Install and upgrade (Linux, macOS)
 
-1. Download `pointandread-<version>.zip` from the Releases page.
-2. Unzip it into a folder that you keep.
-3. Open `edge://extensions` or `chrome://extensions`, turn on **Developer mode**, **Load unpacked**, pick the folder.
+The same command does both. It puts the latest release in `~/.local/share/pointandread` (needs `wget` and `unzip`):
+
+```sh
+wget -qO- https://raw.githubusercontent.com/elyoni/PointAndRead/master/install.sh | bash
+```
+
+The first time, load that folder with **Load unpacked**. After an upgrade, press **Reload** on the extension card.
 
 ## Make a release
 
