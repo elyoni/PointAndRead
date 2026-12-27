@@ -1,0 +1,42 @@
+html { overflow-x: hidden; }
+body { width: 340px; margin: 0; padding: 12px 14px; background: #111; color: #ddd; font: 13px/1.45 system-ui, sans-serif; }
+.head { display: flex; justify-content: space-between; align-items: baseline; }
+.name { font-weight: 600; color: #7cc4ff; font-size: 14px; }
+.state { font-size: 12px; color: #999; }
+.state.playing { color: #6ee7a0; }
+.state.paused { color: #fbbf24; }
+.title { margin-top: 4px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.line { margin-top: 8px; padding: 6px 8px; border-left: 3px solid #eab308; background: #1d1d1d; color: #eee;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.count { margin-top: 2px; font-size: 12px; color: #888; text-align: right; }
+.row { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+.row.big button { flex: 1; font-size: 18px; padding: 4px 0; }
+button { background: #222; color: #eee; border: 1px solid #444; border-radius: 5px; padding: 4px 8px; cursor: pointer; font: inherit; }
+button:hover { background: #2c2c2c; border-color: #7cc4ff; }
+button.wide { flex: 1; }
+select { flex: 1; min-width: 0; width: 100%; background: #222; color: #eee; border: 1px solid #444; border-radius: 5px; padding: 3px; }
+label { display: flex; gap: 6px; align-items: center; flex: 1; }
+input[type=range] { flex: 1; }
+kbd { font: 11px ui-monospace, monospace; color: #aaa; }
+kbd:empty { display: none; }
+.hint, .foot { margin: 6px 0 0; font-size: 12px; color: #888; }
+a { color: #7cc4ff; }
+
+/* voice picker */
+.vp { margin-top: 8px; }
+.vbtn { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+.vbtn #vname { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vbtn.open { border-color: #7cc4ff; }
+.caret { color: #888; margin-left: 6px; }
+.vpanel { margin-top: 4px; border: 1px solid #444; border-radius: 5px; background: #181818; }
+#vq { box-sizing: border-box; width: 100%; padding: 5px 8px; background: #222; color: #eee; border: 0;
+  border-bottom: 1px solid #333; border-radius: 5px 5px 0 0; font: inherit; outline: none; }
+.vlist { max-height: 260px; overflow-y: auto; }
+.vg { position: sticky; top: 0; padding: 3px 8px; background: #262626; color: #7cc4ff; font-size: 11px;
+  font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.vi { display: flex; justify-content: space-between; gap: 8px; padding: 3px 8px 3px 14px; cursor: pointer; }
+.vi.act { background: #1e3a5f; }
+.vi.cur .vn::before { content: '✓ '; color: #6ee7a0; }
+.vn b { color: #fbbf24; font-weight: 700; }
+.vr { color: #888; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+.vnone { padding: 8px; color: #888; }

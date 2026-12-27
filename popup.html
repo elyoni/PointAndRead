@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PointAndRead</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="head">
+    <span class="name">🔊 PointAndRead</span>
+    <span id="state" class="state">Stopped</span>
+  </div>
+  <div id="title" class="title"></div>
+  <div id="line" class="line">Nothing is read now.</div>
+  <div id="count" class="count"></div>
+
+  <div class="row big">
+    <button id="back" title="Previous line">⏮</button>
+    <button id="pause" title="Pause / resume (Alt+Shift+P)">▶</button>
+    <button id="fwd" title="Next line">⏭</button>
+    <button id="stop" title="Stop (Alt+Shift+S)">⏹</button>
+  </div>
+  <div class="row">
+    <button id="read" class="wide">📄 Read page <kbd id="k-read-page"></kbd></button>
+    <button id="click" class="wide">🖱 Click to start <kbd id="k-read-from-click"></kbd></button>
+  </div>
+  <p class="hint">Selected text? “Read page” starts at the selection.</p>
+
+  <div class="vp">
+    <button id="vbtn" class="vbtn" title="Pick a voice"><span id="vname">Voice</span><span class="caret">▾</span></button>
+    <div id="vpanel" class="vpanel" hidden>
+      <input id="vq" type="text" placeholder="Find a voice… e.g. en nat, hebrew, aria" autocomplete="off" spellcheck="false">
+      <div id="vlist" class="vlist" role="listbox"></div>
+    </div>
+  </div>
+  <div class="row">
+    <label>Speed <input id="rate" type="range" min="0.6" max="2" step="0.1"></label> <span id="rateVal"></span>
+  </div>
+  <p class="foot">Pause <kbd id="k-pause"></kbd> · Stop <kbd id="k-stop"></kbd> · <a href="#" id="keys">change keys</a></p>
+  <script src="voices.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# PointAndRead
+
+A read-aloud extension for Microsoft Edge and Google Chrome.
+
+Reads the page aloud, line by line, and marks the line on the page in yellow. It is controlled from a small popup
+under the toolbar icon. The reading goes on when the popup closes.
+
+Speech: `chrome.tts`, the voices of your browser and system. Edge has the "Natural" voices (listed first); Chrome does not.
+The extension has no server of its own, but online voices send the text to the voice provider (Microsoft or Google).
+
+## What it reads
+
+- On a Jira issue: the summary, the description and the comments.
+- Else the main text of the page (`article`, `main`, or the whole body).
+- If you selected text, it starts at the selection and goes on to the end.
+- "Click to start": it starts at the place you click.
+
+## Voice
+
+Click the voice in the popup: the voices are grouped by language. Type to fuzzy find: every word must match the name,
+language, country or code, as one piece or as close letters (`en nat`, `aria`, `chnse`). ↑ ↓ move, Enter picks, Esc
+clears. A new voice says a short hello (or, while reading, goes on in the new voice).
+
+## Keys (work in any browser window)
+
+| Key | Does |
+| --- | --- |
+| Alt+Shift+R | Read this page (from the selection, if any) |
+| Alt+Shift+X | Then click on the page: read from the place you click. While you move the mouse, the line it will start from has a blue dashed box, and the note at the top shows its first words. Esc cancels. The click does not open links. |
+| Alt+Shift+P | Pause / resume |
+| Alt+Shift+S | Stop |
+| (none) | Open the popup, next line, previous line: set a key at `chrome://extensions/shortcuts` |
+
+The browser gives a key only if nothing else has it. See and change the keys at `chrome://extensions/shortcuts`
+(or "change keys" in the popup).
+
+Right-click -> **Read aloud from here** also works.
+
+## Install (developer mode)
+
+1. Download this repository (or clone it).
+2. Open `edge://extensions` or `chrome://extensions`.
+3. Turn on **Developer mode**.
+4. **Load unpacked** -> pick the folder.
+
+After you change the code, press **Reload** on the extension card.
+
+## Files
+
+- `manifest.json`: Manifest V3.
+- `background.js`: the reading engine (speech, state, keys, menu).
+- `page.js`: runs in the web page: cuts the text into lines, marks the line, waits for the click.
+- `popup.html`, `popup.js`, `popup.css`: the toolbar popup.
+- `voices.js`: the voice picker (groups, fuzzy find).
