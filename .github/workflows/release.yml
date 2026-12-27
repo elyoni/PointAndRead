@@ -1,0 +1,23 @@
+# On every push to master: if the version in manifest.json has no release yet, build the zip and publish it.
+name: release
+on:
+  push:
+    branches: [master]
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          version=$(jq -r .version manifest.json)
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released."
+          else
+            ./release.sh --build
+            gh release create "v$version" "dist/pointandread-$version.zip" --target "$GITHUB_SHA" --title "v$version" --generate-notes
+          fi

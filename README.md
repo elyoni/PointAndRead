@@ -68,9 +68,8 @@ After you change the code, press **Reload** on the extension card.
 
 ## Make a release
 
-1. Raise `version` in `manifest.json`.
-2. Commit and push.
-3. Run `./release.sh` (needs `gh`, logged in).
+Raise `version` in `manifest.json`, commit and push to `master`. GitHub Actions builds the zip and publishes the release.
+A push with the same version does not make a new release.
 
 ## Files
 
