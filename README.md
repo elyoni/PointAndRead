@@ -59,6 +59,18 @@ Right-click -> **Read aloud from here** also works.
 
 After you change the code, press **Reload** on the extension card.
 
+## Install from a release
+
+1. Download `pointandread-<version>.zip` from the Releases page.
+2. Unzip it into a folder that you keep.
+3. Open `edge://extensions` or `chrome://extensions`, turn on **Developer mode**, **Load unpacked**, pick the folder.
+
+## Make a release
+
+1. Raise `version` in `manifest.json`.
+2. Commit and push.
+3. Run `./release.sh` (needs `gh`, logged in).
+
 ## Files
 
 - `manifest.json`: Manifest V3.
