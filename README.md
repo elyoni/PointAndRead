@@ -8,6 +8,20 @@ under the toolbar icon. The reading goes on when the popup closes.
 Speech: `chrome.tts`, the voices of your browser and system. Edge has the "Natural" voices (listed first); Chrome does not.
 The extension has no server of its own, but online voices send the text to the voice provider (Microsoft or Google).
 
+## Screenshots
+
+The line that is read now is marked in yellow, and the popup controls the reading.
+
+![Reading a page](screenshots/reading.png)
+
+"Click to start": a blue box shows where the reading will start.
+
+![Click to start](screenshots/click.png)
+
+Find a voice by typing.
+
+<img src="screenshots/voices.png" alt="Voice picker" width="420">
+
 ## What it reads
 
 - On a Jira issue: the summary, the description and the comments.
